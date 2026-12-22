@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Suspicious Activity Detection</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.navbar {
+    background:black;
+    padding:15px;
+    font-size:22px;
+}
+
+.cards {
+    display:flex;
+    justify-content:space-around;
+    margin:20px;
+}
+
+.card {
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    width:20%;
+    text-align:center;
+    box-shadow:0 0 10px cyan;
+}
+
+.video {
+    text-align:center;
+}
+
+.logs {
+    margin:20px;
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+🚨 Suspicious Activity Detection Dashboard
+<a href="/logout" style="float:right;color:red;">Logout</a>
+</div>
+
+<div class="cards">
+    <div class="card">Total<br><span id="total">0</span></div>
+    <div class="card">Loitering<br><span id="loitering">0</span></div>
+    <div class="card">Violence<br><span id="violence">0</span></div>
+    <div class="card">Weapon<br><span id="weapon">0</span></div>
+</div>
+
+<div class="video">
+    <img src="{{ url_for('video') }}" width="700">
+</div>
+
+<div class="logs">
+    <h3>Recent Alerts</h3>
+    <ul id="logs"></ul>
+</div>
+
+<script>
+function loadStats(){
+    fetch('/stats')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('total').innerText = data.analytics.total;
+        document.getElementById('loitering').innerText = data.analytics.loitering;
+        document.getElementById('violence').innerText = data.analytics.violence;
+        document.getElementById('weapon').innerText = data.analytics.weapon;
+
+        let logs = "";
+        data.logs.forEach(l => {
+            logs += `<li>${l}</li>`;
+        });
+        document.getElementById('logs').innerHTML = logs;
+    });
+}
+
+setInterval(loadStats, 2000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ title }}</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    color: cyan;
+}
+
+.logout {
+    background: red;
+    padding: 8px 15px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* VIDEO CARD */
+.video-box {
+    flex: 2;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+}
+
+.video-box img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ALERT CARD */
+.alert-box {
+    flex: 1;
+    background: rgba(255,0,0,0.1);
+    border-radius: 15px;
+    padding: 15px;
+    height: 500px;
+    overflow-y: auto;
+}
+
+.alert-box h3 {
+    color: red;
+}
+
+li {
+    background: red;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* STATUS */
+.status {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.live { color: lime; }
+.danger { color: red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="title">🚨 Suspicious Activity Detection</div>
+    <a href="/logout"><button class="logout">Logout</button></a>
+</div>
+
+<div class="container">
+
+    <!-- VIDEO -->
+    <div class="video-box">
+        <h3>Live Surveillance</h3>
+        <img src="/video">
+
+        <div id="status" class="status live">Status: NORMAL</div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="alert-box">
+        <h3>⚠ Alerts</h3>
+        <ul id="alertList"></ul>
+    </div>
+
+</div>
+
+<script>
+setInterval(() => {
+    fetch('/alerts')
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById("alertList");
+        let status = document.getElementById("status");
+
+        data.forEach(alert => {
+            let li = document.createElement("li");
+            li.textContent = alert;
+            list.appendChild(li);
+
+            // change status
+            status.textContent = "Status: VIOLENCE DETECTED";
+            status.className = "status danger";
+
+            // revert after 3 sec
+            setTimeout(() => {
+                status.textContent = "Status: NORMAL";
+                status.className = "status live";
+            }, 3000);
+        });
+    });
+}, 2000);
+</script>
+
+</body>
+</html>
